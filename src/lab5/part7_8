@@ -1,0 +1,84 @@
+package lab5;
+
+public class Lab5Part78 {
+
+    // Part 7: Singleton
+    static class BorrowingService {
+        private static final BorrowingService INSTANCE =
+                new BorrowingService();
+
+        private BorrowingService() {}
+
+        public static BorrowingService getInstance() {
+            return INSTANCE;
+        }
+    }
+
+    static class Member {
+        BorrowingService service;
+
+        Member(BorrowingService service) {
+            this.service = service;
+        }
+    }
+
+    // Part 8: Factory Method
+    interface Book {
+        String getTitle();
+    }
+
+    static class PaperBook implements Book {
+        String title;
+        PaperBook(String title) { this.title = title; }
+        public String getTitle() { return title; }
+    }
+
+    static class EBook implements Book {
+        String title;
+        EBook(String title) { this.title = title; }
+        public String getTitle() { return title; }
+    }
+
+    static class AudioBook implements Book {
+        String title;
+        AudioBook(String title) { this.title = title; }
+        public String getTitle() { return title; }
+    }
+
+    abstract static class BookFactory {
+        abstract Book createBook(String title);
+    }
+
+    static class PaperBookFactory extends BookFactory {
+        Book createBook(String title) {
+            return new PaperBook(title);
+        }
+    }
+
+    static class EBookFactory extends BookFactory {
+        Book createBook(String title) {
+            return new EBook(title);
+        }
+    }
+
+    static class AudioBookFactory extends BookFactory {
+        Book createBook(String title) {
+            return new AudioBook(title);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        // Test Singleton
+        Member m1 = new Member(BorrowingService.getInstance());
+        Member m2 = new Member(BorrowingService.getInstance());
+
+        System.out.println(m1.service == m2.service);
+
+        // Test Factory Method
+        BookFactory factory = new PaperBookFactory();
+        Book book = factory.createBook("Dune");
+
+        System.out.println(book.getTitle());
+    }
+}
